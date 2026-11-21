@@ -1,0 +1,14 @@
+use vendor::magpie::magpie;
+
+fn main() {
+    let x = [0, 1, 4];
+    let y = [2, 2, 2];
+    let max_gap = 2.0;
+    let result = magpie_integrate(x, y, max_gap);
+    if len(result) == 0 { println!("invalid"); return; }
+    let mut i = 0;
+    while i < len(result) {
+        println!(at(result, i));
+        i += 1;
+    }
+}

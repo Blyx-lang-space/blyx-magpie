@@ -1,0 +1,36 @@
+fn trapezoid_finite(values: vector) -> bool {
+    let mut i = 0;
+    while i < len(values) {
+        let value = at(values, i);
+        if !(value - value == 0.0) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn trapezoid_compute(x: vector, y: vector) -> vector {
+    if len(x) < 2 || len(x) != len(y) {
+        return [];
+    }
+    let mut area = 0.0;
+    let mut i = 1;
+    while i < len(x) {
+        let width = at(x, i) - at(x, i - 1);
+        let middle = at(y, i) * 0.5 + at(y, i - 1) * 0.5;
+        area += width * middle;
+        i += 1;
+    }
+    [area, at(x, len(x) - 1) - at(x, 0)]
+}
+
+// Integrate sampled values by the composite trapezoidal rule in input order.
+// Returns [signed integral, signed span]. A descending grid reverses the integral sign. At least two paired samples are required.
+pub fn trapezoid_integrate(x: vector, y: vector) -> vector {
+    if !trapezoid_finite(x) { return []; }
+    if !trapezoid_finite(y) { return []; }
+    let result = trapezoid_compute(x, y);
+    if !trapezoid_finite(result) { return []; }
+    result
+}

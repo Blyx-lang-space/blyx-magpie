@@ -1,0 +1,41 @@
+use trapezoid;
+use gridgap;
+
+fn magpie_finite(values: vector) -> bool {
+    let mut i = 0;
+    while i < len(values) {
+        let value = at(values, i);
+        if !(value - value == 0.0) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn magpie_compute(x: vector, y: vector, max_gap: f64) -> vector {
+    let gaps = gridgap_inspect(x);
+    if len(gaps) == 0 || at(gaps, 2) > 0.0 {
+        return [];
+    }
+    let result = trapezoid_integrate(x, y);
+    if len(result) == 0 {
+        return [];
+    }
+    let mut sparse = 0;
+    if at(gaps, 0) > max_gap {
+        sparse = 1;
+    }
+    [at(result, 0), at(result, 0) / at(result, 1), at(gaps, 0), sparse]
+}
+
+// Integrate an increasing sample grid and flag under-sampled sections.
+// Returns [area, span-weighted mean, widest gap, exceeds gap limit]. Rejects duplicate or reversed sample times.
+pub fn magpie_integrate(x: vector, y: vector, max_gap: f64) -> vector {
+    if !magpie_finite(x) { return []; }
+    if !magpie_finite(y) { return []; }
+    if !(max_gap > 0.0 && max_gap - max_gap == 0.0) { return []; }
+    let result = magpie_compute(x, y, max_gap);
+    if !magpie_finite(result) { return []; }
+    result
+}
