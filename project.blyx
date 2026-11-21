@@ -1,0 +1,30 @@
+use std::cli;
+use console;
+use magpie;
+
+fn main() {
+    let argv = cli_args();
+    let count = args_len(argv);
+    if count == 1 && args_at(argv, 0) == "--help" {
+        println!("Integrate an increasing sample grid and flag under-sampled sections.");
+        println!("Usage: magpie x y max_gap");
+        println!("Vector arguments are comma-separated; use [] for an empty vector.");
+        return;
+    }
+    let mut result = [];
+    if count == 0 {
+        result = magpie_integrate([0, 1, 4], [2, 2, 2], 2.0);
+    } else {
+        if count != 3 { stderr_line("Wrong argument count. Use --help."); process_exit(2); }
+        let x = console_vector(args_at(argv, 0));
+        let y = console_vector(args_at(argv, 1));
+        let max_gap = console_value(args_at(argv, 2));
+        result = magpie_integrate(x, y, max_gap);
+    }
+    if len(result) == 0 { stderr_line("Invalid input for Magpie. See the package input contract."); process_exit(1); }
+    let mut i = 0;
+    while i < len(result) {
+        println!(at(result, i));
+        i += 1;
+    }
+}

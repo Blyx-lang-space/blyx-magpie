@@ -1,0 +1,93 @@
+<img src="assets/logo.png" width="112" height="112" alt="Magpie logo">
+
+# Magpie
+
+Integrate an increasing sample grid and flag under-sampled sections. This Blyx workflow framework is part of the numerics and visualization collection.
+
+An arithmetic average ignores the spacing between measurements. Integrate on the supplied time grid and flag large gaps. [NumPy, composite trapezoidal integration](https://numpy.org/doc/stable/reference/generated/numpy.trapezoid.html)
+
+## Install and run
+
+Install [Blyx 0.2.1](https://www.blyx-lang.space/download) with a Rust toolchain and host linker for native builds.
+
+```sh
+git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-magpie.git
+cd blyx-magpie
+blyxc native-run example.blyx
+blyxc native-run tests.blyx
+```
+
+[Run the editable browser example](https://www.blyx-lang.space/play?example=package-magpie) · [Package page](https://www.blyx-lang.space/packages/magpie) · [Handbook](https://doc.blyx-lang.space/guide/magpie)
+
+## Import the module
+
+Run this in the directory containing your application's entry file.
+
+```sh
+git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-magpie.git vendor/magpie
+```
+
+```blyx
+use vendor::magpie::magpie;
+
+fn main() {
+    let x = [0, 1, 4];
+    let y = [2, 2, 2];
+    let max_gap = 2.0;
+    let result = magpie_integrate(x, y, max_gap);
+    if len(result) == 0 { println!("invalid"); return; }
+    let mut i = 0;
+    while i < len(result) {
+        println!(at(result, i));
+        i += 1;
+    }
+}
+```
+
+Expected output
+
+```text
+8
+2
+3
+1
+```
+
+## API
+
+`magpie_integrate(x, y, max_gap)`
+
+Returns [area, span-weighted mean, widest gap, exceeds gap limit]. Rejects duplicate or reversed sample times. Invalid arguments and nonfinite results return an empty vector. Integers carried in numeric vectors use the exact range from −(2^53−1) to 2^53−1.
+
+| Argument | Domain |
+| --- | --- |
+| x | Vector of values, each a finite number |
+| y | Vector of values, each a finite number |
+| max_gap | A positive finite number |
+
+## Run the command-line project
+
+Run the example with your own numbers. Vector arguments accept up to 16 comma-separated entries; use `[]` for an empty vector. The imported API accepts longer vectors. Invalid arguments return a nonzero exit status.
+
+```sh
+blyxc native-run project.blyx -- "0,1,4" "2,2,2" 2
+```
+
+## Libraries
+
+- [Trapezoid](https://github.com/Rahulchaube1/blyx-trapezoid/tree/v0.1.0) — Integrate sampled values by the composite trapezoidal rule in input order.
+- [GridGap](https://github.com/Rahulchaube1/blyx-gridgap/tree/v0.1.0) — Locate the coarsest gap and count nonincreasing steps in a sample grid.
+
+This release includes identical copies of both library modules so a tagged clone can build offline.
+
+## Verification and contributions
+
+The regression suite in [tests.blyx](tests.blyx) checks the example, boundary cases and invalid inputs. Include a short reproducer and your compiler version in [an issue](https://github.com/Rahulchaube1/blyx-magpie/issues). The source is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE). The package artwork uses [Lucide icons](https://lucide.dev/license); see [artwork notices](assets/NOTICE.txt).
+
+## Connect with Rahul Chaube
+
+[Portfolio](https://www.rahulchaube1.com/) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Hugging Face](https://huggingface.co/oncody) · [X](https://x.com/RahulChaube_) · [EverestQ](https://www.everestqai.com/) · [Contact](https://www.rahulchaube1.com/contact)
+
+[Blyx website](https://www.blyx-lang.space/) · [BlyxTorch](https://www.blyx-lang.space/packages/blyxtorch) · [Handbook](https://doc.blyx-lang.space/) · [Community](https://www.blyx-lang.space/community)
+
+Support Rahul’s open-source work through [GitHub Sponsors](https://github.com/sponsors/Rahulchaube1) or [Buy Me a Coffee](https://buymeacoffee.com/rahulchaube).
