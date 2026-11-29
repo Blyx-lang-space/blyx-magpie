@@ -6,6 +6,9 @@ Integrate an increasing sample grid and flag under-sampled sections. This Blyx w
 
 An arithmetic average ignores the spacing between measurements. Integrate on the supplied time grid and flag large gaps. [NumPy, composite trapezoidal integration](https://numpy.org/doc/stable/reference/generated/numpy.trapezoid.html)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-magpie](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-magpie.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-magpie)
+
 ## Editor extension
 
 Install **RahulChaube.blyx-magpie** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-magpie-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/magpie#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-magpie-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-magpie-starter-0.1.0.zip)
